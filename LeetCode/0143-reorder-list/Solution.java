@@ -13,31 +13,23 @@ class Solution {
         if (head == null || head.next == null) {
             return;
         }
-        
-        // Step 1: Find the middle of the linked list
         ListNode slow = head;
         ListNode fast = head;
         while (fast.next != null && fast.next.next != null) {
             slow = slow.next;
             fast = fast.next.next;
         }
-        
-        // Step 2: Reverse the second half starting from slow.next
         ListNode prev = null;
         ListNode curr = slow.next;
-        slow.next = null; // Split the list into two separate halves
-        
+        slow.next = null;
         while (curr != null) {
             ListNode nextTemp = curr.next;
             curr.next = prev;
             prev = curr;
             curr = nextTemp;
         }
-        
-        // Step 3: Merge the first half (head) and reversed second half (prev)
         ListNode first = head;
-        ListNode second = prev;
-        
+        ListNode second = prev;      
         while (second != null) {
             ListNode tmp1 = first.next;
             ListNode tmp2 = second.next;
