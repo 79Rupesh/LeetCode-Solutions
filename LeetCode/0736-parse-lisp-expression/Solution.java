@@ -4,12 +4,10 @@ import java.util.Deque;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 class Solution {
     private String expr;
     private int idx;
     private Map<String, Deque<Integer>> scope;
-
     public int evaluate(String expression) {
         this.expr = expression;
         this.idx = 0;
